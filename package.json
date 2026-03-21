@@ -1,0 +1,11 @@
+{
+  "name": "spacegame",
+  "version": "1.0.0",
+  "description": "Rocket launch game — fly to the Moon! Run with: npm start",
+  "scripts": {
+    "start": "npx --yes serve . --listen 3000",
+    "dev":   "npx --yes serve . --listen 3000"
+  },
+  "keywords": ["spacegame", "rocket", "moon", "canvas", "html5"],
+  "license": "MIT"
+}
