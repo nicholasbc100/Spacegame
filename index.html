@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚀 Lunar Mission — Space Rocket</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- ── HUD ── -->
+  <div id="hud" style="display:none;">
+    <div class="hud-panel hud-left">
+      <div class="hud-row">
+        <span class="hud-label">ALTITUDE</span>
+        <span class="hud-value" id="hud-altitude">0 km</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">VELOCITY</span>
+        <span class="hud-value" id="hud-velocity">0 m/s</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">FUEL</span>
+        <div id="fuel-bar-wrap"><div id="fuel-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-panel hud-center">
+      <div id="mission-status">T-00:00</div>
+      <div id="phase-label">READY</div>
+    </div>
+
+    <div class="hud-panel hud-right">
+      <div class="hud-row">
+        <span class="hud-label">MODE</span>
+        <span class="hud-value" id="hud-mode">AUTO</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">TO MOON</span>
+        <span class="hud-value" id="hud-moon-dist">384,400 km</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">G-FORCE</span>
+        <span class="hud-value" id="hud-gforce">1.0 g</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Launch Panel ── -->
+  <div id="launch-panel">
+    <div class="launch-logo">🚀</div>
+    <h1>LUNAR MISSION CONTROL</h1>
+    <p class="subtitle">Launch a rocket to the Moon</p>
+
+    <div class="mode-selector">
+      <button id="btn-auto" class="mode-btn active" onclick="setMode('auto')">
+        <span class="mode-icon">🤖</span> AUTO PILOT
+      </button>
+      <button id="btn-manual" class="mode-btn" onclick="setMode('manual')">
+        <span class="mode-icon">🕹️</span> MANUAL
+      </button>
+    </div>
+
+    <div id="manual-hint" style="display:none;">
+      <p>↑ W / ArrowUp — Thrust &nbsp;|&nbsp; ← → / A D — Rotate &nbsp;|&nbsp; Space — Boost</p>
+    </div>
+
+    <button id="btn-launch" class="launch-btn" onclick="startCountdown()">
+      INITIATE LAUNCH SEQUENCE
+    </button>
+  </div>
+
+  <!-- ── Countdown ── -->
+  <div id="countdown-overlay" style="display:none;">
+    <div id="countdown-number">3</div>
+    <div id="countdown-label">IGNITION SEQUENCE START</div>
+  </div>
+
+  <!-- ── Victory ── -->
+  <div id="victory-screen" style="display:none;">
+    <div class="victory-icon">🌕</div>
+    <h1>MOON LANDING<br>SUCCESSFUL!</h1>
+    <p id="victory-stats"></p>
+    <button class="launch-btn" onclick="resetGame()">LAUNCH AGAIN</button>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
